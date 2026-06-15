@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Pembelian Buku</title>
+    <link rel="stylesheet" href="form.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Form Pembelian Buku</h1>
+
+        <form action="struk.html" method="post">
+
+            <label>Nama Pembeli</label>
+            <input type="text" name="nama" placeholder="Masukkan nama" required>
+
+            <label>Email</label>
+            <input type="email" name="email" placeholder="Masukkan email" required>
+
+            <label>Pilih Buku</label>
+            <select id="buku" name="buku" onchange="hitungTotal()">
+                <option value="59000">Berani Bahagia (Rp 59.000)</option>
+                <option value="79000">Growth Mindset (Rp 79.000)</option>
+                <option value="90000">The Psychology Of Money (Rp 90.000)</option>
+            </select>
+
+            <label>Jumlah Buku</label>
+            <input type="number" id="jumlah" name="jumlah" placeholder="Jumlah" min="1" oninput="hitungTotal()" required>
+
+            <label>Total Bayar</label>
+            <input type="text" id="total" value="Rp 0" readonly>
+
+            <input type="hidden" id="total_asli" name="total_asli">
+
+            <label>Bayar Melalui</label>
+            <img src="qr.jpeg">
+
+            <label>Bukti Bayar</label>
+            <input type="file" name="bukti" required>
+
+            <h2>Daftar Bonus</h2>
+
+            <ul>
+                <?php
+                    $bonus = [
+                        "Bookmark Gratis",
+                        "Sticker Buku",
+                        "Tas Buku",
+                        "Pulpen"
+                    ];
+
+                    foreach($bonus as $item){
+                        echo "<li>$item</li>";
+                    }
+                ?>
+            </ul>
+
+            <button type="submit">Beli Sekarang</button>
+
+        </form>
+    </div>
+
+    <script>
+        function hitungTotal() {
+            let harga = document.getElementById("buku").value;
+            let jumlah = document.getElementById("jumlah").value;
+
+            if (jumlah === "" || jumlah < 1) {
+                document.getElementById("total").value = "Rp 0";
+                document.getElementById("total_asli").value = 0;
+                return;
+            }
+
+            let total = harga * jumlah;
+
+            document.getElementById("total").value =
+                "Rp " + total.toLocaleString('id-ID');
+
+            document.getElementById("total_asli").value = total;
+        }
+    </script>
+
+</body>
+</html>
